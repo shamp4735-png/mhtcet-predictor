@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MHT CET 2025 College Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:    #0f1f45;
+    --blue:    #1a56db;
+    --blue-lt: #e8f0fe;
+    --green:   #0e7740;
+    --green-lt:#dcfce7;
+    --amber:   #92400e;
+    --amber-lt:#fef3c7;
+    --red:     #991b1b;
+    --red-lt:  #fee2e2;
+    --purple:  #5b21b6;
+    --purple-lt:#ede9fe;
+    --gray:    #f8fafc;
+    --border:  #e2e8f0;
+    --text:    #0f172a;
+    --muted:   #64748b;
+    --card:    #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--gray); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .header-inner {
+    max-width: 1000px; margin: 0 auto;
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 38px; height: 38px; background: #f59e0b; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700; color: #1a1a1a; flex-shrink: 0; }
+  .logo-text h1 { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -.3px; }
+  .logo-text p  { font-size: 11px; color: #94a3b8; margin-top: 1px; }
+  .header-pill {
+    background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.3);
+    color: #fcd34d; font-size: 11px; padding: 5px 12px; border-radius: 20px; font-weight: 500;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f1f45 0%, #1e3a8a 60%, #1d4ed8 100%);
+    padding: 40px 20px 48px; text-align: center; color: #fff;
+  }
+  .hero h2 { font-size: clamp(24px, 4vw, 36px); font-weight: 700; letter-spacing: -.5px; margin-bottom: 10px; }
+  .hero h2 span { color: #fcd34d; }
+  .hero p { font-size: 15px; color: #94a3b8; max-width: 520px; margin: 0 auto; line-height: 1.6; }
+  .hero-stats { display: flex; justify-content: center; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
+  .hstat-num  { font-size: 24px; font-weight: 700; color: #fcd34d; }
+  .hstat-lbl  { font-size: 11px; color: #94a3b8; margin-top: 1px; }
+
+  /* MAIN */
+  .main { max-width: 1000px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--card); border-radius: 14px; border: 1px solid var(--border);
+    padding: 28px; margin-bottom: 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  }
+  .form-title { font-size: 16px; font-weight: 600; margin-bottom: 5px; }
+  .form-sub   { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .form-grid  { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: .4px; }
+  .field input, .field select {
+    padding: 10px 13px; font-size: 14px; font-family: 'Inter', sans-serif;
+    border: 1.5px solid var(--border); border-radius: 9px;
+    background: #f8fafc; color: var(--text); outline: none;
+    appearance: none; -webkit-appearance: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 11px center; padding-right: 34px;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--blue); background: #fff;
+    box-shadow: 0 0 0 3px rgba(26,86,219,.1);
+  }
+  .field .hint { font-size: 11px; color: var(--muted); }
+
+  .btn-row { margin-top: 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn-predict {
+    padding: 11px 32px; font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif;
+    background: var(--navy); color: #fff; border: none; border-radius: 9px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background .2s, transform .1s;
+  }
+  .btn-predict:hover  { background: var(--blue); }
+  .btn-predict:active { transform: scale(.98); }
+  .btn-predict:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-clear {
+    padding: 11px 20px; font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif;
+    background: transparent; color: var(--muted); border: 1.5px solid var(--border); border-radius: 9px;
+    cursor: pointer; transition: border-color .2s, color .2s;
+  }
+  .btn-clear:hover { border-color: var(--text); color: var(--text); }
+
+  /* NOTICE */
+  .notice {
+    background: var(--blue-lt); border: 1px solid #bfdbfe;
+    border-radius: 9px; padding: 11px 16px; font-size: 13px; color: #1e40af;
+    margin-bottom: 20px; display: flex; gap: 8px; align-items: flex-start;
+  }
+  .notice svg { flex-shrink: 0; margin-top: 1px; }
+
+  /* ERROR */
+  .error-box {
+    background: var(--red-lt); border: 1px solid #fca5a5;
+    border-radius: 9px; padding: 14px 16px; font-size: 14px; color: var(--red);
+    margin-bottom: 20px;
+  }
+
+  /* LOADING */
+  .loading { text-align: center; padding: 50px 20px; color: var(--muted); font-size: 14px; }
+  .spinner {
+    width: 36px; height: 36px; border: 3px solid var(--border);
+    border-top-color: var(--blue); border-radius: 50%;
+    animation: spin .7s linear infinite; margin: 0 auto 12px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* SUMMARY ROW */
+  .summary-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px;
+  }
+  @media (max-width: 560px) { .summary-row { grid-template-columns: repeat(2, 1fr); } }
+  .scard { border-radius: 11px; padding: 16px; text-align: center; }
+  .scard.best   { background: var(--purple-lt); }
+  .scard.safe   { background: var(--green-lt); }
+  .scard.target { background: var(--amber-lt); }
+  .scard.dream  { background: var(--blue-lt); }
+  .snum { font-size: 28px; font-weight: 700; line-height: 1; }
+  .scard.best   .snum { color: var(--purple); }
+  .scard.safe   .snum { color: var(--green); }
+  .scard.target .snum { color: var(--amber); }
+  .scard.dream  .snum { color: var(--blue); }
+  .slbl { font-size: 12px; font-weight: 500; margin-top: 4px; }
+  .scard.best   .slbl { color: #6d28d9; }
+  .scard.safe   .slbl { color: var(--green); }
+  .scard.target .slbl { color: var(--amber); }
+  .scard.dream  .slbl { color: #1e40af; }
+
+  /* SECTION */
+  .section { margin-bottom: 28px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .section-icon { width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .section-icon.best   { background: var(--purple-lt); }
+  .section-icon.safe   { background: var(--green-lt); }
+  .section-icon.target { background: var(--amber-lt); }
+  .section-icon.dream  { background: var(--blue-lt); }
+  .section-icon.avoid  { background: var(--red-lt); }
+  .section-title { font-size: 15px; font-weight: 700; }
+  .section-title.best   { color: var(--purple); }
+  .section-title.safe   { color: var(--green); }
+  .section-title.target { color: var(--amber); }
+  .section-title.dream  { color: var(--blue); }
+  .section-title.avoid  { color: var(--red); }
+  .section-badge {
+    margin-left: auto; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+  }
+  .best-badge   { background: var(--purple-lt); color: var(--purple); }
+  .safe-badge   { background: var(--green-lt);  color: var(--green); }
+  .target-badge { background: var(--amber-lt);  color: var(--amber); }
+  .dream-badge  { background: var(--blue-lt);   color: var(--blue); }
+  .avoid-badge  { background: var(--red-lt);    color: var(--red); }
+
+  .section-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* COLLEGE CARDS */
+  .college-list { display: flex; flex-direction: column; gap: 10px; }
+  .college-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+    padding: 16px 18px; display: flex; align-items: flex-start; gap: 14px;
+    transition: box-shadow .2s, transform .15s; position: relative; overflow: hidden;
+  }
+  .college-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); transform: translateY(-1px); }
+  .college-card::before { content: ''; position: absolute; left:0; top:0; bottom:0; width: 3px; }
+  .college-card.best::before   { background: var(--purple); }
+  .college-card.safe::before   { background: var(--green); }
+  .college-card.target::before { background: #f59e0b; }
+  .college-card.dream::before  { background: var(--blue); }
+  .college-card.avoid::before  { background: var(--red); }
+
+  .card-rank {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--gray);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--muted); flex-shrink: 0;
+  }
+  .card-body  { flex: 1; min-width: 0; }
+  .card-name  { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; line-height: 1.4; }
+  .card-branch{ font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .card-tags  { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px;
+  }
+  .tag-cutoff  { background: var(--amber-lt); color: var(--amber); }
+  .tag-pos     { background: var(--green-lt);  color: var(--green); }
+  .tag-neg     { background: var(--red-lt);    color: var(--red); }
+  .tag-score   { background: #f1f5f9; color: #475569; }
+  .card-chance {
+    font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; align-self: center; flex-shrink: 0;
+  }
+  .card-chance.best   { background: var(--purple-lt); color: var(--purple); }
+  .card-chance.safe   { background: var(--green-lt);  color: var(--green); }
+  .card-chance.target { background: var(--amber-lt);  color: var(--amber); }
+  .card-chance.dream  { background: var(--blue-lt);   color: var(--blue); }
+  .card-chance.avoid  { background: var(--red-lt);    color: var(--red); }
+
+  .empty { background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+    padding: 30px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  /* PRINT */
+  .results-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+  }
+  .results-title { font-size: 16px; font-weight: 700; }
+  .btn-print {
+    padding: 8px 18px; font-size: 12px; font-weight: 500; font-family: 'Inter', sans-serif;
+    background: #fff; border: 1.5px solid var(--border); border-radius: 8px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-print:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: #64748b;
+    text-align: center; padding: 22px 20px; font-size: 12px; margin-top: 40px;
+  }
+  footer span { color: #94a3b8; }
+
+  @media print {
+    .header, .hero, .form-card, .btn-print, footer { display: none !important; }
+    body { background: #fff; }
+    .college-card { break-inside: avoid; box-shadow: none !important; transform: none !important; }
+    .main { padding: 0; max-width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .college-card { flex-direction: column; }
+    .card-chance  { align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">C</div>
+      <div class="logo-text">
+        <h1>MHT CET College Predictor</h1>
+        <p>CAP Round I · 2025 Official Cutoff Data · 314 Colleges</p>
+      </div>
+    </div>
+    <div class="header-pill">2025-26 Admissions</div>
+  </div>
+</div>
+
+<div class="hero">
+  <h2>Predict Your <span>Best College</span> Instantly</h2>
+  <p>Based on official Maharashtra CET Cell CAP Round I cutoffs. Enter your percentile to see colleges sorted by admission chance.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">314</div><div class="hstat-lbl">Colleges</div></div>
+    <div class="hstat"><div class="hstat-num">7,000+</div><div class="hstat-lbl">Cutoff Records</div></div>
+    <div class="hstat"><div class="hstat-num">11</div><div class="hstat-lbl">Categories</div></div>
+    <div class="hstat"><div class="hstat-num">2025</div><div class="hstat-lbl">Latest Data</div></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="form-card">
+    <div class="form-title">Enter Student Details</div>
+    <div class="form-sub">Fill all fields to get accurate college predictions</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Percentile Score *</label>
+        <input type="number" id="pct" min="0" max="100" step="0.0001" placeholder="e.g. 87.4523"/>
+        <span class="hint">Enter exact percentile from scorecard</span>
+      </div>
+      <div class="field">
+        <label>Branch *</label>
+        <select id="branch">
+          <option value="">-- Select Branch --</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Category *</label>
+        <select id="category">
+          <option value="">-- Select Category --</option>
+          <option value="OPEN">OPEN (General)</option>
+          <option value="OBC">OBC</option>
+          <option value="SC">SC (Scheduled Caste)</option>
+          <option value="ST">ST (Scheduled Tribe)</option>
+          <option value="EWS">EWS (Economically Weaker Section)</option>
+          <option value="SEBC">SEBC (Socially & Educationally Backward)</option>
+          <option value="TFWS">TFWS (Tuition Fee Waiver Scheme)</option>
+          <option value="VJ">VJ (Vimukta Jati)</option>
+          <option value="NT1">NT-1 (Nomadic Tribe 1)</option>
+          <option value="NT2">NT-2 (Nomadic Tribe 2)</option>
+          <option value="NT3">NT-3 (Nomadic Tribe 3)</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-predict" id="predictBtn" onclick="predict()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Predict Colleges
+      </button>
+      <button class="btn-clear" onclick="clearResults()">Clear</button>
+    </div>
+  </div>
+
+  <div id="output"></div>
+</div>
+
+<footer>
+  <span>MHT CET College Predictor 2025</span> &nbsp;·&nbsp;
+  Data Source: Maharashtra State CET Cell · CAP Round I Official Cutoff List 2025-26 &nbsp;·&nbsp;
+  For counselling reference only. Verify with official sources.
+</footer>
+
+<script>
+// Load branches from backend
+window.addEventListener("DOMContentLoaded", () => {
+  fetch("/branches")
+    .then(r => r.json())
+    .then(branches => {
+      const sel = document.getElementById("branch");
+      branches.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b; opt.textContent = b;
+        sel.appendChild(opt);
+      });
+    })
+    .catch(() => {
+      // fallback branches if API fails
+      const fallback = ["Computer Engineering","Information Technology","Mechanical Engineering",
+        "Civil Engineering","Electrical Engineering","Electronics and Telecommunication Engg",
+        "Artificial Intelligence and Data Science","Artificial Intelligence and Machine Learning"];
+      const sel = document.getElementById("branch");
+      fallback.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b; opt.textContent = b;
+        sel.appendChild(opt);
+      });
+    });
+});
+
+function clearResults() {
+  document.getElementById("pct").value = "";
+  document.getElementById("branch").value = "";
+  document.getElementById("category").value = "";
+  document.getElementById("output").innerHTML = "";
+}
+
+async function predict() {
+  const pctVal  = document.getElementById("pct").value.trim();
+  const branch  = document.getElementById("branch").value;
+  const category= document.getElementById("category").value;
+  const out     = document.getElementById("output");
+  const btn     = document.getElementById("predictBtn");
+
+  // Basic validation
+  if (!pctVal || isNaN(parseFloat(pctVal))) {
+    out.innerHTML = `<div class="error-box">Please enter a valid percentile score.</div>`; return;
+  }
+  if (!branch) {
+    out.innerHTML = `<div class="error-box">Please select a branch.</div>`; return;
+  }
+  if (!category) {
+    out.innerHTML = `<div class="error-box">Please select a category.</div>`; return;
+  }
+
+  const pct = parseFloat(pctVal);
+  if (pct < 0 || pct > 100) {
+    out.innerHTML = `<div class="error-box">Percentile must be between 0 and 100.</div>`; return;
+  }
+
+  btn.disabled = true;
+  out.innerHTML = `<div class="loading"><div class="spinner"></div>Finding best colleges for you...</div>`;
+
+  try {
+    const url = `/predict?percentile=${encodeURIComponent(pct)}&branch=${encodeURIComponent(branch)}&category=${encodeURIComponent(category)}`;
+    const resp = await fetch(url);
+    const data = await resp.json();
+
+    if (!resp.ok || data.error) {
+      out.innerHTML = `<div class="error-box">${data.error || "Server error. Please try again."}</div>`;
+      btn.disabled = false; return;
+    }
+
+    renderResults(data, pct, branch, category);
+  } catch (err) {
+    out.innerHTML = `<div class="error-box">Could not connect to server. Make sure Flask is running.</div>`;
+  }
+  btn.disabled = false;
+}
+
+function diffLabel(diff) {
+  const sign = diff >= 0 ? "+" : "";
+  return `${sign}${diff.toFixed(2)} from cutoff`;
+}
+
+function collegeCard(item, cls, rank) {
+  const diff = item.diff ?? (0);
+  const diffClass = diff >= 0 ? "tag-pos" : "tag-neg";
+  const chanceLabel = {SAFE:"Safe",TARGET:"Target",DREAM:"Dream",AVOID:"Low Chance"}[item.type] || item.type;
+  return `
+    <div class="college-card ${cls}">
+      <div class="card-rank">#${rank}</div>
+      <div class="card-body">
+        <div class="card-name">${item.college}</div>
+        <div class="card-branch">${item.branch}</div>
+        <div class="card-tags">
+          <span class="tag tag-cutoff">Cutoff: ${item.cutoff.toFixed(4)}</span>
+          <span class="tag ${diffClass}">${diffLabel(diff)}</span>
+          <span class="tag tag-score">Score: ${item.score.toFixed(2)}</span>
+        </div>
+      </div>
+      <div class="card-chance ${cls}">${chanceLabel}</div>
+    </div>`;
+}
+
+function section(id, icon, titleText, cls, badgeCls, desc, items) {
+  if (!items || items.length === 0) return "";
+  let html = `
+    <div class="section" id="${id}">
+      <div class="section-header">
+        <div class="section-icon ${cls}">${icon}</div>
+        <div>
+          <div class="section-title ${cls}">${titleText}</div>
+          <div class="section-desc">${desc}</div>
+        </div>
+        <span class="section-badge ${badgeCls}">${items.length} college${items.length>1?"s":""}</span>
+      </div>
+      <div class="college-list">`;
+  items.forEach((item, i) => { html += collegeCard(item, cls, i+1); });
+  html += `</div></div>`;
+  return html;
+}
+
+function renderResults(data, pct, branch, category) {
+  const out = document.getElementById("output");
+
+  if (!data.best_choices.length && !data.safe.length && !data.target.length && !data.dream.length && !data.avoid.length) {
+    out.innerHTML = `
+      <div class="notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        No colleges found for this input. Try a different branch or category.
+      </div>`;
+    return;
+  }
+
+  const total = data.safe.length + data.target.length + data.dream.length + data.avoid.length;
+  const catMap = {OPEN:"Open",OBC:"OBC",SC:"SC",ST:"ST",EWS:"EWS",SEBC:"SEBC",TFWS:"TFWS",VJ:"VJ",NT1:"NT-1",NT2:"NT-2",NT3:"NT-3"};
+
+  let html = `
+    <div class="notice">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      ${data.message} &nbsp;·&nbsp; Showing results for <strong>${pct.toFixed(4)}</strong> percentile · <strong>${catMap[category]||category}</strong> · <strong>${branch}</strong>
+    </div>
+    <div class="results-header">
+      <div class="results-title">Found ${total} matching colleges</div>
+      <button class="btn-print" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+    <div class="summary-row">
+      <div class="scard best">  <div class="snum">${data.best_choices.length}</div><div class="slbl">Best Choices</div></div>
+      <div class="scard safe">  <div class="snum">${data.safe.length}</div>   <div class="slbl">Safe</div></div>
+      <div class="scard target"><div class="snum">${data.target.length}</div> <div class="slbl">Target</div></div>
+      <div class="scard dream"> <div class="snum">${data.dream.length}</div>  <div class="slbl">Dream</div></div>
+    </div>`;
+
+  html += section("best",   "⭐", "Best Choices (Top 5)", "best",   "best-badge",   "Most realistic options — closest match to your percentile", data.best_choices);
+  html += section("safe",   "✅", "Safe Colleges",        "safe",   "safe-badge",   "Your percentile is well above the cutoff (≥+3)",              data.safe);
+  html += section("target", "🎯", "Target Colleges",      "target", "target-badge", "Competitive range — percentile within ±2 of cutoff",          data.target);
+  html += section("dream",  "🚀", "Dream Colleges",       "dream",  "dream-badge",  "Slightly below cutoff — possible but competitive",            data.dream);
+  html += section("avoid",  "⚠️", "Low Chance Colleges",  "avoid",  "avoid-badge",  "Below cutoff — very low chance of admission",                 data.avoid);
+
+  out.innerHTML = html;
+
+  // Smooth scroll to results
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+</body>
+</html>
